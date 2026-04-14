@@ -140,8 +140,8 @@ const e = parseTimeInput(w.end);
 return s && e ? { sh: s.h, sm: s.m, eh: e.h, em: e.m } : null;
 }).filter(Boolean), [windows]);
 
-const firstWindowStart = parsedWindows.length > 0 ? Math.min(…parsedWindows.map(w => timeToDecimal(w.sh, w.sm))) : null;
-const lastWindowEnd    = parsedWindows.length > 0 ? Math.max(…parsedWindows.map(w => timeToDecimal(w.eh, w.em))) : null;
+const firstWindowStart = parsedWindows.length > 0 ? Math.min(...parsedWindows.map(w => timeToDecimal(w.sh, w.sm))) : null;
+const lastWindowEnd    = parsedWindows.length > 0 ? Math.max(...parsedWindows.map(w => timeToDecimal(w.eh, w.em))) : null;
 
 function getSlotZone(slot) {
 const t = timeToDecimal(slot.hour, slot.min);
@@ -186,11 +186,11 @@ return Math.round(base + slotAdjustments[i]);
 const hasTargets = targets.some(t => t !== null);
 const windowDebug = parsedWindows.map(w => fmtTime(w.sh, w.sm) + “-” + fmtTime(w.eh, w.em)).join(”, “);
 
-const updateProjected = (i, val) => setProjectedTSD(prev => { const n = […prev]; n[i] = val; return n; });
-const updateActual    = (i, val) => setActualTSD(prev => { const n = […prev]; n[i] = val; return n; });
-const addWindow    = () => setWindows(prev => […prev, { start: “”, end: “” }]);
+const updateProjected = (i, val) => setProjectedTSD(prev => { const n = [...prev]; n[i] = val; return n; });
+const updateActual    = (i, val) => setActualTSD(prev => { const n = [...prev]; n[i] = val; return n; });
+const addWindow    = () => setWindows(prev => [...prev, { start: “”, end: “” }]);
 const removeWindow = (i) => setWindows(prev => prev.filter((_, idx) => idx !== i));
-const updateWindow = (i, field, val) => setWindows(prev => { const n = […prev]; n[i] = { …n[i], [field]: val }; return n; });
+const updateWindow = (i, field, val) => setWindows(prev => { const n = [...prev]; n[i] = { ...n[i], [field]: val }; return n; });
 
 const handlePaste = (e) => {
 const raw = e.target.value;
@@ -198,7 +198,7 @@ const cleaned = raw.replace(/running total/i, “”).trim();
 const nums = cleaned.split(/[\t,\s]+/).map(v => v.trim()).filter(v => v !== “” && !isNaN(v));
 if (nums.length > 0) {
 setProjectedTSD(prev => {
-const next = […prev];
+const next = [...prev];
 nums.forEach((n, i) => { if (i < next.length) next[i] = n; });
 return next;
 });
@@ -323,7 +323,7 @@ return (
         <div style={{ marginBottom: 16 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
             <SBLabel noBottom>SSV Check-In Times</SBLabel>
-            <button onClick={() => setCheckInTimes(prev => [...prev, ""])} style={{ fontSize: 11, color: SB.green, background: "transparent", border: "1px solid " + SB.green, borderRadius: 6, padding: "4px 10px", cursor: "pointer", fontFamily: "Georgia, serif" }}>+ Add</button>
+            <button onClick={() => setCheckInTimes(prev => [...prev, "])} style={{ fontSize: 11, color: SB.green, background: "transparent", border: "1px solid " + SB.green, borderRadius: 6, padding: "4px 10px", cursor: "pointer", fontFamily: "Georgia, serif" }}>+ Add</button>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
             {checkInTimes.map((t, i) => (
@@ -350,7 +350,7 @@ return (
             {SLOTS.map((slot, i) => {
               const zone   = getSlotZone(slot);
               const target = targets[i];
-              const hasVal = projectedTSD[i] !== "";
+              const hasVal = projectedTSD[i] !== ";
               const adj    = slotAdjustments[i];
               return (
                 <div key={i} style={{ display: "grid", gridTemplateColumns: "85px 14px 1fr 95px", borderBottom: "1px solid #f0f0f0", background: zone === "inside" ? "#e8f5ee" : zone === "carry" ? "#fdf8ee" : SB.white }}>
@@ -478,7 +478,7 @@ return (
             <div style={{ background: pace.bg, border: "2px solid " + pace.border, borderRadius: 12, padding: "14px 18px", marginBottom: 14, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: pace.color, marginBottom: 4 }}>{pace.label}</div>
-                {gap !== null && <div style={{ fontSize: 11, color: SB.gray }}>Actual {currentActual} vs target {currentTarget} ({gap >= 0 ? "+" : ""}{gap})</div>}
+                {gap !== null && <div style={{ fontSize: 11, color: SB.gray }}>Actual {currentActual} vs target {currentTarget} ({gap >= 0 ? "+" : "}{gap})</div>}
               </div>
               {gap !== null && gap < 0 && (
                 <div style={{ textAlign: "right" }}>
@@ -505,7 +505,7 @@ return (
                   if (target === null) return null;
                   const zone    = getSlotZone(slot);
                   const actual  = parseFloat(actualTSD[i]);
-                  const hasAct  = actualTSD[i] !== "" && !isNaN(actual);
+                  const hasAct  = actualTSD[i] !== " && !isNaN(actual);
                   const diff    = hasAct ? actual - target : null;
                   const isLast  = i === lastActualIdx;
                   return (
@@ -519,7 +519,7 @@ return (
                         <input type="number" inputMode="numeric" placeholder="enter" value={actualTSD[i]} onChange={e => updateActual(i, e.target.value)} style={inlineInp} />
                       </div>
                       <div style={{ padding: "7px 6px", fontSize: 13, fontWeight: 700, display: "flex", alignItems: "center", color: diff === null ? "#ccc" : diff >= 0 ? SB.green : "#c0392b" }}>
-                        {diff === null ? "-" : (diff >= 0 ? "+" : "") + diff}
+                        {diff === null ? "-" : (diff >= 0 ? "+" : ") + diff}
                       </div>
                     </div>
                   );
